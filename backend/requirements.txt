@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+PyYAML
+python-multipart
+httpx

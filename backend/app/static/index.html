@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContractFlow</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">ContractFlow</p>
+        <h1>API Delivery And Integration Workbench</h1>
+        <p class="hero-copy">
+          Turn OpenAPI and Swagger documents into a usable local workflow for import,
+          docs browsing, mock generation, environment management, and live request testing.
+        </p>
+        <div class="hero-meta">
+          <span>FastAPI backend</span>
+          <span>SQLite storage</span>
+          <span>Live test runner</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Product Goal</h2>
+            <span id="app-name" class="badge">Loading</span>
+          </div>
+          <p id="goal" class="lead"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>MVP Scope</h2>
+          </div>
+          <ul id="mvp-list" class="card-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Backend Modules</h2>
+          </div>
+          <ul id="module-list" class="card-list"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Primary Flows</h2>
+          </div>
+          <ul id="flow-list" class="flow-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Create Project</h2>
+          </div>
+          <form id="project-form" class="stack-form">
+            <label>
+              <span>Project Name</span>
+              <input id="project-name" name="name" type="text" placeholder="Payment integration" required />
+            </label>
+            <label>
+              <span>Description</span>
+              <textarea
+                id="project-description"
+                name="description"
+                rows="4"
+                placeholder="Optional context for the API delivery task."
+              ></textarea>
+            </label>
+            <button type="submit">Create Project</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Import Spec</h2>
+          </div>
+          <form id="spec-form" class="stack-form">
+            <label>
+              <span>Project</span>
+              <select id="project-select" required>
+                <option value="">Create a project first</option>
+              </select>
+            </label>
+            <label>
+              <span>OpenAPI or Swagger File</span>
+              <input id="spec-file" type="file" accept=".json,.yaml,.yml" required />
+            </label>
+            <button type="submit">Import Spec</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Projects</h2>
+            <span id="project-count" class="badge">0</span>
+          </div>
+          <ul id="project-list" class="card-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Endpoints</h2>
+            <span id="endpoint-count" class="badge">0</span>
+          </div>
+          <ul id="endpoint-list" class="card-list endpoint-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Spec History</h2>
+            <span id="spec-count" class="badge">0</span>
+          </div>
+          <form id="active-spec-form" class="stack-form compact-form">
+            <label>
+              <span>Active Spec</span>
+              <select id="active-spec-select">
+                <option value="">Use latest imported spec</option>
+              </select>
+            </label>
+          </form>
+          <ul id="spec-list" class="card-list test-case-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Spec Diff</h2>
+            <span id="diff-summary" class="badge">Idle</span>
+          </div>
+          <form id="diff-form" class="stack-form">
+            <label>
+              <span>From Spec</span>
+              <select id="from-spec-select">
+                <option value="">Choose an older spec</option>
+              </select>
+            </label>
+            <label>
+              <span>To Spec</span>
+              <select id="to-spec-select">
+                <option value="">Choose a newer spec</option>
+              </select>
+            </label>
+            <button type="submit">Compare Specs</button>
+          </form>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Endpoint Detail</h2>
+            <span id="detail-method" class="badge">No selection</span>
+          </div>
+          <div id="endpoint-detail" class="detail-shell empty-state">
+            Select an imported endpoint to inspect parameters, response schemas, and its mock URL.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Environment</h2>
+            <span id="environment-name-badge" class="badge">default</span>
+          </div>
+          <form id="environment-form" class="stack-form">
+            <label>
+              <span>Environment Name</span>
+              <input id="environment-name" type="text" placeholder="default" />
+            </label>
+            <label>
+              <span>Variables JSON</span>
+              <textarea
+                id="environment-variables"
+                rows="10"
+                placeholder='{"base_url":"https://api.example.com","token":"Bearer demo"}'
+              ></textarea>
+            </label>
+            <button type="submit">Save Environment</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Request Tester</h2>
+            <span id="tester-method-badge" class="badge">Ready</span>
+          </div>
+          <form id="tester-form" class="stack-form">
+            <label>
+              <span>Test Case Name</span>
+              <input id="tester-case-name" type="text" placeholder="Get user profile" />
+            </label>
+            <label>
+              <span>Base URL</span>
+              <input id="tester-base-url" type="text" placeholder="{{base_url}}" />
+            </label>
+            <label>
+              <span>Method</span>
+              <input id="tester-method" type="text" placeholder="GET" />
+            </label>
+            <label>
+              <span>Path</span>
+              <input id="tester-path" type="text" placeholder="/users/{id}" />
+            </label>
+            <label>
+              <span>Path Params JSON</span>
+              <textarea id="tester-path-params" rows="4" placeholder='{"id":"42"}'></textarea>
+            </label>
+            <label>
+              <span>Query Params JSON</span>
+              <textarea id="tester-query-params" rows="4" placeholder='{"page":"1"}'></textarea>
+            </label>
+            <label>
+              <span>Headers JSON</span>
+              <textarea id="tester-headers" rows="5" placeholder='{"Authorization":"{{token}}"}'></textarea>
+            </label>
+            <label>
+              <span>Body JSON Or Raw Text</span>
+              <textarea id="tester-body" rows="8" placeholder='{"name":"demo"}'></textarea>
+            </label>
+            <div class="button-row">
+              <button type="submit">Send Request</button>
+              <button id="save-test-case" type="button" class="secondary-button">Save Test Case</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Saved Test Cases</h2>
+            <span id="test-case-count" class="badge">0</span>
+          </div>
+          <ul id="test-case-list" class="card-list test-case-list"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Response Viewer</h2>
+            <span id="response-status" class="badge">Idle</span>
+          </div>
+          <div id="response-viewer" class="detail-shell empty-state">
+            Choose an endpoint and send a request to inspect the live response here.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Test History</h2>
+            <span id="history-count" class="badge">0</span>
+          </div>
+          <ul id="history-list" class="card-list test-case-list"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Exports</h2>
+            <span id="export-status" class="badge">Idle</span>
+          </div>
+          <div class="button-row export-row">
+            <button id="export-curl" type="button">Generate Curl</button>
+            <button id="export-postman" type="button" class="secondary-button">Generate Postman</button>
+          </div>
+          <div id="export-viewer" class="detail-shell empty-state">
+            Generate curl or Postman output from the current request or latest imported spec.
+          </div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Diff Viewer</h2>
+          </div>
+          <div id="diff-viewer" class="detail-shell empty-state">
+            Import at least two specs for a project, then compare them here.
+          </div>
+        </section>
+      </main>
+
+      <section class="panel feedback-panel">
+        <div class="panel-head">
+          <h2>Activity</h2>
+        </div>
+        <p id="feedback" class="lead">Start by creating a project, then import an OpenAPI or Swagger file.</p>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

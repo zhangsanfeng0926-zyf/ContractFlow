@@ -1,0 +1,10 @@
+services:
+  contractflow:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: contractflow
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
